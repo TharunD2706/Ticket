@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}New Ticket{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Submit a Support Ticket</h1>
+  <form method="post">
+    <div class="row">
+      <div><label for="name">Your name</label>
+        <input id="name" name="name" value="{{ form.get('name','') }}" required></div>
+      <div><label for="email">Email</label>
+        <input id="email" type="email" name="email" value="{{ form.get('email','') }}" required></div>
+    </div>
+    <div class="row">
+      <div><label for="category">Category</label>
+        <select id="category" name="category">
+          {% for c in CATEGORIES %}<option {{ 'selected' if form.get('category')==c }}>{{ c }}</option>{% endfor %}
+        </select></div>
+      <div><label for="priority">Priority</label>
+        <select id="priority" name="priority">
+          {% for p in PRIORITIES %}<option {{ 'selected' if (form.get('priority','Medium'))==p }}>{{ p }}</option>{% endfor %}
+        </select></div>
+    </div>
+    <label for="subject">Subject</label>
+    <input id="subject" name="subject" value="{{ form.get('subject','') }}" required>
+    <label for="description">Describe the issue</label>
+    <textarea id="description" name="description" required>{{ form.get('description','') }}</textarea>
+    <button class="btn" type="submit">Create Ticket</button>
+  </form>
+</div>
+{% endblock %}

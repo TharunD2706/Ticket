@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ ticket.ticket_id }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('dashboard') }}">← Back to dashboard</a>
+<div class="card">
+  <h1>{{ ticket.ticket_id }} — {{ ticket.subject }}</h1>
+  <p><span class="badge s-{{ ticket.status|replace(' ','-') }}">{{ ticket.status }}</span>
+     &nbsp; <span class="p-{{ ticket.priority }}">{{ ticket.priority }}</span> &nbsp; {{ ticket.category }}</p>
+  <p class="muted">{{ ticket.name }} · {{ ticket.email }} · opened {{ ticket.created_at }}
+    {% if ticket.resolved_at %}· resolved {{ ticket.resolved_at }}{% endif %}</p>
+  <pre class="desc">{{ ticket.description }}</pre>
+</div>
+<div class="card">
+  <h2>Update ticket</h2>
+  <form method="post">
+    <input type="hidden" name="action" value="update">
+    <div class="row">
+      <div><label>Status</label><select name="status">
+        {% for s in STATUSES %}<option {{ 'selected' if ticket.status==s }}>{{ s }}</option>{% endfor %}</select></div>
+      <div><label>Priority</label><select name="priority">
+        {% for p in PRIORITIES %}<option {{ 'selected' if ticket.priority==p }}>{{ p }}</option>{% endfor %}</select></div>
+    </div>
+    <button class="btn" type="submit">Save changes</button>
+  </form>
+</div>
+<div class="card">
+  <h2>Replies</h2>
+  {% for n in notes %}
+    <div class="note"><pre class="desc">{{ n.body }}</pre><small class="muted">{{ n.author }} · {{ n.created_at }}</small></div>
+  {% else %}<p class="muted">No replies yet.</p>{% endfor %}
+  <form method="post">
+    <input type="hidden" name="action" value="note">
+    <label for="body">Add a reply (visible to the customer)</label>
+    <textarea id="body" name="body"></textarea>
+    <button class="btn" type="submit">Send reply</button>
+  </form>
+</div>
+{% endblock %}

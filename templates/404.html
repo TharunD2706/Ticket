@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Not found{% endblock %}
+{% block content %}
+<h1>Page not found</h1>
+<p class="lead">That ticket or page doesn't exist. <a href="{{ url_for('list_tickets') }}">Browse all tickets</a>.</p>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}All tickets{% endblock %}
+{% block content %}
+<h1>All tickets</h1>
+<form method="get" class="filters">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search by ID, subject, name or email">
+  <select name="status" aria-label="Status">
+    <option value="">Any status</option>
+    {% for s in statuses %}<option {{ 'selected' if f_status==s }}>{{ s }}</option>{% endfor %}
+  </select>
+  <select name="priority" aria-label="Priority">
+    <option value="">Any priority</option>
+    {% for p in priorities %}<option {{ 'selected' if f_priority==p }}>{{ p }}</option>{% endfor %}
+  </select>
+  <button class="btn" type="submit">Filter</button>
+  <a class="btn ghost" href="{{ url_for('list_tickets') }}">Clear</a>
+</form>
+{% if tickets %}
+  {% include "_table.html" %}
+{% else %}
+  <div class="empty">No tickets match these filters.</div>
+{% endif %}
+{% endblock %}

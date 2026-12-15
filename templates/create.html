@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}New ticket{% endblock %}
+{% block content %}
+<h1>Report an issue</h1>
+<p class="lead">Fill in the details below. You'll get a ticket ID to track progress.</p>
+<form method="post" class="card form" novalidate>
+  <div class="row">
+    <label>Your name
+      <input name="name" value="{{ form.get('name','') }}" required autocomplete="name">
+    </label>
+    <label>Email
+      <input type="email" name="email" value="{{ form.get('email','') }}" required autocomplete="email">
+    </label>
+  </div>
+  <div class="row">
+    <label>Category
+      <select name="category" required>
+        <option value="">Choose a category</option>
+        {% for c in categories %}<option {{ 'selected' if form.get('category')==c }}>{{ c }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Priority
+      <select name="priority" required>
+        {% for p in priorities %}<option {{ 'selected' if (form.get('priority') or 'Medium')==p }}>{{ p }}</option>{% endfor %}
+      </select>
+    </label>
+  </div>
+  <label>Subject
+    <input name="subject" value="{{ form.get('subject','') }}" required maxlength="120">
+  </label>
+  <label>What happened?
+    <textarea name="description" rows="6" required>{{ form.get('description','') }}</textarea>
+  </label>
+  <button class="btn" type="submit">Create ticket</button>
+</form>
+{% endblock %}
